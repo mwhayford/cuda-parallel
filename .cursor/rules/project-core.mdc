@@ -1,0 +1,11 @@
+---
+description: Core project principles for cuda-parallel
+alwaysApply: true
+---
+
+# Project
+
+- Stack: **C++** and **NVIDIA CUDA** on **Windows** unless stated otherwise; prefer **CMake** as the build system.
+- Keep changes **minimal and focused**; do not refactor unrelated code or add docs the user did not request.
+- When suggesting commands, prefer **concrete** `cmake`, `nvcc`, and **NVIDIA tooling** invocations appropriate for this environment.
+- Use **Git** for version control; ignore build artifacts and IDE clutter (see `.gitignore`).

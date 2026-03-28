@@ -1,0 +1,16 @@
+---
+description: C++ and CUDA coding standards for this repo
+globs: "**/*.{cu,cuh,cpp,h,hpp,ixx}"
+alwaysApply: false
+---
+
+# C++ / CUDA
+
+- Target **C++17 or newer** unless the build explicitly pins an older standard; prefer `constexpr`, `std::span`, and RAII over raw owning pointers.
+- **CUDA files**: use `.cu` / `.cuh`; keep host-only logic in `.cpp`/`.hpp` when it does not need device compilation.
+- **Kernels**: use a clear `__global__` naming pattern (e.g. `kernelName`); pass sizes explicitly; check launch bounds and shared memory usage.
+- **Errors**: check **every** CUDA runtime API return (`cudaMalloc`, `cudaMemcpy`, kernels via `cudaGetLastError` after launch); use a small helper or macro consistent with the project—do not ignore failures.
+- **Synchronization**: assume **async** behavior; document when `cudaDeviceSynchronize()` is required for correctness or timing.
+- Prefer **`cudaMemcpyAsync`** with streams when overlapping H2D / compute / D2H; avoid unnecessary full-device syncs.
+- **Occupancy**: when performance matters, mention block size / grid size rationale or use `cudaOccupancyMaxActiveBlocksPerMultiprocessor` where appropriate.
+- Match existing style: include order, naming, and comment density already present in the file.

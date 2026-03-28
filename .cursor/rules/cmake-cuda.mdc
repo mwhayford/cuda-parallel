@@ -1,0 +1,14 @@
+---
+description: CMake and CUDA toolkit integration conventions
+globs: "**/{CMakeLists.txt,*.cmake}"
+alwaysApply: false
+---
+
+# CMake + CUDA
+
+- Use **CMake 3.18+** and **`enable_language(CUDA)`** (or a single project with `LANGUAGES CXX CUDA`) unless the repo standardizes an older minimum—document `cmake_minimum_required`.
+- Prefer **`CMAKE_CUDA_ARCHITECTURES`** (e.g. native, or explicit list like `75;86`) over legacy `CUDA_ARCH`; keep arch list in one place.
+- Expose **`CMAKE_CUDA_STANDARD`** aligned with host C++ standard when possible.
+- Use **`target_sources`** / **`target_link_libraries`** on named targets; avoid global `include_directories` except for third-party constraints.
+- For separable compilation or device linking, set **`CUDA_SEPARABLE_COMPILATION`** and **`CUDA_RESOLVE_DEVICE_SYMBOLS`** on the target that needs it.
+- Generate **`compile_commands.json`** in dev builds (`CMAKE_EXPORT_COMPILE_COMMANDS=ON`) for the IDE and clang tooling.
